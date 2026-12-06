@@ -1,0 +1,8 @@
+<article class="ex-card">
+  <div class="thumb" {% if e.image %}style="background-image:url('{{ e.image.url }}')"{% endif %}></div>
+  <div class="body">
+    <div><span class="badge">{{ e.category.name }}</span><span class="badge level">{{ e.get_level_display }}</span></div>
+    <h3><a href="{{ e.get_absolute_url }}">{{ e.title }}</a></h3>
+    <p>{{ e.description|truncatechars:90 }}</p>
+  </div>
+</article>

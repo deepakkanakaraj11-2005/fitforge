@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section>
+  <div class="wrap">
+    <div class="page-head">
+      <h2>Hi, {{ user.username }}</h2>
+      <a class="btn" href="{% url 'log_add' %}">Log a workout</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>{{ streak }}</b>day streak</div>
+      <div class="stat"><b>{{ week_sessions }}</b>sets logged this week</div>
+      <div class="stat"><b>{{ total_sessions }}</b>total entries</div>
+      <div class="stat"><b>{{ total_volume }}</b>kg lifted overall</div>
+      {% if profile.bmi %}<div class="stat"><b>{{ profile.bmi }}</b>BMI, {{ profile.bmi_category }}</div>{% endif %}
+    </div>
+    <div class="chart-box">
+      <h3>Volume, last 14 days (kg)</h3>
+      <canvas id="volumeChart" height="110"></canvas>
+    </div>
+    <h3>Recent workouts</h3>
+    {% for l in recent %}
+      <p>{{ l.date|date:"d M" }}: {{ l.exercise.title }}, {{ l.sets }} x {{ l.reps }} at {{ l.weight_kg }} kg</p>
+    {% empty %}
+      <div class="empty">No workouts yet. Your chart appears after the first one.</div>
+    {% endfor %}
+  </div>
+</section>
+{{ chart_labels|json_script:"chart-labels" }}
+{{ chart_values|json_script:"chart-values" }}
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const labels = JSON.parse(document.getElementById("chart-labels").textContent);
+  const values = JSON.parse(document.getElementById("chart-values").textContent);
+  if (window.Chart) {
+    new Chart(document.getElementById("volumeChart"), {
+      type: "bar",
+      data: { labels: labels, datasets: [{ label: "Volume (kg)", data: values, backgroundColor: "#2457F5" }] },
+      options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+  }
+</script>
+{% endblock %}

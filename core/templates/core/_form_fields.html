@@ -1,0 +1,10 @@
+{% for e in form.non_field_errors %}<div class="error">{{ e }}</div>{% endfor %}
+{% for field in form %}
+<div class="field{% if field.errors %} invalid{% endif %}">
+  {{ field.label_tag }}
+  {% if field.name == 'avatar' %}<img id="avatarPreview" class="preview" alt="Selected image preview">{% endif %}
+  {{ field }}
+  {% if field.help_text %}<small>{{ field.help_text|safe }}</small>{% endif %}
+  <div class="error" {% if field.name == 'avatar' %}id="avatarError"{% endif %}>{% for e in field.errors %}{{ e }} {% endfor %}</div>
+</div>
+{% endfor %}

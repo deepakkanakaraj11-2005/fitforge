@@ -1,0 +1,49 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FitForge{% endblock %} | FitForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<header class="site-header">
+  <div class="wrap">
+    <a href="{% url 'home' %}" class="logo">Fit<span>Forge</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="{% url 'exercise_list' %}">Exercises</a></li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+          <li><a href="{% url 'log_list' %}">My log</a></li>
+          <li><a href="{% url 'profile' %}">
+            {% if user.profile.avatar %}<img class="avatar-sm" src="{{ user.profile.avatar.url }}" alt="">{% endif %}{{ user.username }}</a></li>
+          <li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn" type="submit">Log out</button></form></li>
+        {% else %}
+          <li><a href="{% url 'login' %}">Log in</a></li>
+          <li><a href="{% url 'signup' %}" class="btn">Join now</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+{% if messages %}
+<ul class="messages" role="status">
+  {% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer>
+  <a href="{% url 'home' %}" class="logo">Fit<span>Forge</span></a>
+  <p>&copy; 2026 FitForge. Built for the Web Development Lab.</p>
+</footer>
+<script src="{% static 'core/js/script.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

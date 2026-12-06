@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+{% block title %}Join{% endblock %}
+{% block content %}
+<section>
+  <div class="narrow">
+    <h2>Create your account</h2>
+    <form method="post" class="card" id="signupForm" novalidate>
+      {% csrf_token %}
+      {% include "core/_form_fields.html" %}
+      <div class="meter"><span id="meterBar"></span></div>
+      <div class="meter-text" id="meterText">Use 8+ characters with a capital, number and symbol.</div>
+      <p style="margin-top:1.2rem"><button class="btn" type="submit">Create account</button></p>
+    </form>
+    <p class="auth-note">Already a member? <a href="{% url 'login' %}">Log in</a></p>
+  </div>
+</section>
+{% endblock %}
