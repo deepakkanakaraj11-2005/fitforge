@@ -1,7 +1,10 @@
+
 {% extends "core/base.html" %}
 {% load static %}
+
 {% block title %}Strength, cardio, yoga and HIIT{% endblock %}
 {% block body_class %}page-home{% endblock %}
+
 {% block content %}
 <section class="hero">
   <img class="hero-image" src="{% static 'core/images/hero.jpg' %}" alt="Athlete training in a modern gym">
@@ -36,8 +39,14 @@
     <div class="programs">
       {% for c in categories %}
       <a href="{% url 'exercise_list' %}?category={{ c.pk }}" class="program"
-         style="{% if c.image %}background-image:url('{{ c.image.url }}');background-size:cover{% else %}background:linear-gradient(160deg,{% cycle '#2457F5' '#e4572e' '#2fa58a' '#c98a00' %},#10202E){% endif %}">
-        <h3>{{ c.name }}</h3><p>{{ c.tagline }}</p>
+         style="{% if c.name == 'Strength' %}background-image:url('{% static 'core/images/categories/strength.jpg' %}');background-size:cover
+         {% elif c.name == 'Cardio' %}background-image:url('{% static 'core/images/categories/cardio.jpg' %}');background-size:cover
+         {% elif c.name == 'Yoga' %}background-image:url('{% static 'core/images/categories/yoga.jpg' %}');background-size:cover
+         {% elif c.name == 'HIIT' %}background-image:url('{% static 'core/images/categories/hiit.jpg' %}');background-size:cover
+         {% else %}background:linear-gradient(160deg,#2457F5,#10202E)
+         {% endif %}">
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.tagline }}</p>
       </a>
       {% empty %}
       <div class="empty">No programs yet. Run <code>python manage.py seed</code> or add some in the admin.</div>
@@ -63,10 +72,13 @@
         <p>Run <code>python manage.py seed</code> to add the demo workout videos.</p>
       {% endfor %}
     </div>
+
     <h2 class="latest-heading">Latest exercises</h2>
     <p class="lead">Browse the exercise library and track your progress.</p>
     <div class="ex-grid">
-      {% for e in featured %}{% include "core/_exercise_card.html" %}{% endfor %}
+      {% for e in featured %}
+        {% include "core/_exercise_card.html" %}
+      {% endfor %}
     </div>
   </div>
 </section>

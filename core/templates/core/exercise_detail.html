@@ -1,4 +1,5 @@
 {% extends "core/base.html" %}
+{% load static %}
 {% block title %}{{ object.title }}{% endblock %}
 {% block content %}
 <section>
@@ -9,9 +10,15 @@
           <video controls preload="metadata"><source src="{{ object.video_file.url }}"></video>
         {% elif object.embed_url %}
           <iframe src="{{ object.embed_url }}" title="{{ object.title }} demo" allowfullscreen></iframe>
-        {% elif object.image %}
-          <img src="{{ object.image.url }}" alt="{{ object.title }}">
-        {% endif %}
+        {% elif object.category.name == 'Strength' %}
+  <img src="{% static 'core/images/categories/strength.jpg' %}" alt="{{ object.title }}">
+{% elif object.category.name == 'Cardio' %}
+  <img src="{% static 'core/images/categories/cardio.jpg' %}" alt="{{ object.title }}">
+{% elif object.category.name == 'Yoga' %}
+  <img src="{% static 'core/images/categories/yoga.jpg' %}" alt="{{ object.title }}">
+{% elif object.category.name == 'HIIT' %}
+  <img src="{% static 'core/images/categories/hiit.jpg' %}" alt="{{ object.title }}">
+{% endif %}
       </div>
     </div>
     <div>
